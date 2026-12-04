@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Features:
+
+- Support version `8.x` of the `google` Terraform provider.
+
+Fixes:
+
+- Require version `6.4.0` or later of the `google` Terraform provider, which introduced the `edition` argument of `google_spanner_instance` used since `v0.4.0`.
+
 ## v0.5.0 (2026-02-05)
 
 Features:

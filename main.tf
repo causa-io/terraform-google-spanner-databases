@@ -20,6 +20,9 @@ locals {
   conf_database_version_retention_period = try(local.conf_spanner.versionRetentionPeriod, null)
   conf_database_timeout                  = try(local.conf_spanner.databaseDdlTimeout, null)
 
+  conf_backup                       = try(local.conf_spanner.backup, tomap({}))
+  conf_backup_default_schedule_type = try(local.conf_backup.defaultScheduleType, null)
+
   # Configuration with variable overrides.
   gcp_project_id            = coalesce(var.gcp_project_id, local.conf_google_project)
   instance_name             = coalesce(var.instance_name, local.conf_instance_name)
@@ -46,5 +49,9 @@ locals {
     var.instance_edition,
     local.conf_instance_edition,
     local.instance_autoscaling != null ? "ENTERPRISE" : "STANDARD",
+  )
+  backup_default_schedule_type = try(
+    coalesce(var.backup_default_schedule_type, local.conf_backup_default_schedule_type),
+    null,
   )
 }

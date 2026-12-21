@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v1.1.0 (2026-12-21)
+
 Features:
 
 - Support configuring the default backup schedule type for new databases in the instance.

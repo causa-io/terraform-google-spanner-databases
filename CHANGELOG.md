@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Features:
+
+- Support configuring the default backup schedule type for new databases in the instance.
+
+Chores:
+
+- Require version `6.11.0` or later of the `google` Terraform provider, which introduced the `default_backup_schedule_type` argument of `google_spanner_instance`.
+
 ## v1.0.0 (2026-12-04)
 
 Features:

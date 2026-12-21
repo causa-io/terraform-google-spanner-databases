@@ -64,6 +64,20 @@ A Spanner database is created and managed for each database configuration file w
 
 The [retention version period](https://cloud.google.com/spanner/docs/pitr) for all databases can be set using the `google.spanner.versionRetentionPeriod` configuration or the `database_version_retention_period` Terraform variable. If per-database configuration is needed, the version retention period should be defined in the database DDL instead.
 
+### Default backup schedule
+
+The [default backup schedule type](https://cloud.google.com/spanner/docs/backup#default-backup-schedules) for new databases can be set using the `google.spanner.backup.defaultScheduleType` configuration or the `backup_default_schedule_type` Terraform variable:
+
+```yaml
+google:
+  spanner:
+    backup:
+      # Either `NONE` or `AUTOMATIC`.
+      defaultScheduleType: AUTOMATIC
+```
+
+With `AUTOMATIC`, Spanner creates a backup schedule for each new database, which takes a full backup every 24 hours and keeps it for 7 days. The setting is applied at the instance level, and only affects databases created or restored after it is set. If it is not set, the module leaves the instance's current value unchanged, and Spanner enables default backup schedules on new instances. Set it to `NONE` to disable them.
+
 ### Database timeout
 
 Spanner DDL operations can sometimes take a long time to apply, which may cause Terraform to timeout. The timeout for create and update operations on database resources can be configured using the `google.spanner.databaseDdlTimeout` configuration or the `database_timeout` Terraform variable. It accepts a string duration, e.g. `"60m"`.

@@ -6,6 +6,8 @@ resource "google_spanner_instance" "instance" {
   display_name = local.instance_name
   edition      = local.instance_edition
 
+  default_backup_schedule_type = local.backup_default_schedule_type
+
   processing_units = local.instance_autoscaling == null ? local.instance_processing_units : null
 
   dynamic "autoscaling_config" {

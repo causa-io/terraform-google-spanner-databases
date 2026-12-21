@@ -61,6 +61,12 @@ variable "database_timeout" {
   default     = null
 }
 
+variable "backup_default_schedule_type" {
+  type        = string
+  description = "The default backup schedule type for new databases in the Cloud Spanner instance, either `NONE` or `AUTOMATIC`. Defaults to the `google.spanner.backup.defaultScheduleType` configuration. If not set, the value is not managed by Terraform. It only applies to databases created after it is set."
+  default     = null
+}
+
 variable "deletion_protection" {
   type        = bool
   description = "Whether the Cloud Spanner instance and its databases are protected against deletion. Defaults to `true`."
